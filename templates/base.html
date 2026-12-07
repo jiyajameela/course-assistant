@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Course Assistant{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-course="{{ course.id if course else '' }}">
+  <header class="top">
+    <a class="brand" href="{{ url_for('index') }}">Course Assistant</a>
+    <span class="proto">Prototype · synthetic demo courses · not an official Metropolia tool</span>
+    {% if course %}
+    <nav>
+      <a href="{{ url_for('index', course=course.id) }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Student view</a>
+      <a href="{{ url_for('teacher', course_id=course.id) }}" {% if request.endpoint == 'teacher' %}aria-current="page"{% endif %}>Teacher view</a>
+    </nav>
+    {% endif %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    Answers are built only from the course's own files. Questions are stored anonymously, with emails and phone numbers removed.
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

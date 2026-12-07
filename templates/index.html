@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <h1>Ask your course</h1>
+  <p>Answers come only from the course's own materials, with the source shown. If the materials do not cover your question, the assistant says so instead of guessing.</p>
+</section>
+
+<div class="toolbar">
+  <label for="course-select">Course</label>
+  <select id="course-select">
+    {% for c in courses %}
+    <option value="{{ c.id }}" {% if c.id == course.id %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<div id="log" class="log" aria-live="polite">
+  <p class="empty">No questions yet. Try one of the examples below or type your own.</p>
+</div>
+
+<form id="form" class="ask" autocomplete="off">
+  <input id="q" name="q" maxlength="500" placeholder="Ask about deadlines, grading, rules…" aria-label="Your question" required>
+  <button type="submit">Ask</button>
+</form>
+
+{% if examples %}
+<div class="examples">
+  <span>Try:</span>
+  {% for e in examples %}<button type="button" class="chip" data-q="{{ e }}">{{ e }}</button>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endblock %}

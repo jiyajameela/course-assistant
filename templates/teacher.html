@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Teacher view · {{ course.name }}{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Where the course materials fall short</h1>
+  <p>{{ course.name }}. Each group below is a question students keep asking that the materials do not answer. Fixing the closest file removes the gap for everyone.</p>
+  <p class="note">Prototype: there is no login. In a real deployment this page must be restricted to the course's teachers.</p>
+</section>
+
+<div class="tiles">
+  <div class="tile"><b>{{ stats.total }}</b><span>questions asked</span></div>
+  <div class="tile"><b>{{ answer_rate ~ '%' if answer_rate is not none else '–' }}</b><span>answered from materials</span></div>
+  <div class="tile warn"><b>{{ stats.unanswered }}</b><span>refused (not covered)</span></div>
+</div>
+
+{% if clusters %}
+<ol class="gaps">
+  {% for g in clusters %}
+  <li class="gap">
+    <div class="gap-head">
+      <span class="count" title="Number of similar questions">{{ g.count }}×</span>
+      <strong>{{ g.representative }}</strong>
+    </div>
+    {% if g.examples|length > 1 %}
+    <ul class="variants">{% for ex in g.examples %}<li>{{ ex }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="hint">
+      {% if g.closest_source %}Closest material: <code>{{ g.closest_source }}</code>. Consider adding the answer there.{% endif %}
+      <span class="muted">Last asked {{ g.last_seen }} UTC</span>
+    </p>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">No refused questions yet. Ask something the materials do not cover in the student view and it will show up here.</p>
+{% endif %}
+{% endblock %}
