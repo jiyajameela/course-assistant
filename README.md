@@ -58,10 +58,10 @@ It works fully offline. If `ANTHROPIC_API_KEY` is set, supported questions are a
 `eval/questions.json` has 40 questions (25 answerable from the materials, 15 not), split into dev (used to choose the two thresholds) and test (held out). Full report: [docs/eval_results.md](docs/eval_results.md).
 
 | System | Split | Answerable questions answered | Unanswerable questions refused | Answers that were unsupported |
-|---|---|---|---|---|
-| Plain RAG, always answers | test | 100% | 0% | 37% |
-| This system | dev | 100% | 100% | 0% |
-| This system | test | 75% | 86% | 10% |
+|---|---|-------------------------------|---|-------------------------------|
+| Plain RAG, always answers | test | 100%                          | 0% | 37%                           |
+| This system | dev | 100%                          | 100% | 0%                            |
+| This system | test | 83%                           | 86% | 9%                            |
 
 Retrieval puts the right file first for 88% of answerable questions and in the top 3 for 100%.
 

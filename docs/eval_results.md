@@ -8,14 +8,13 @@ Thresholds tuned on dev only: similarity >= 0.28, coverage >= 0.60 (median of 12
 | Plain RAG, always answers | dev | 100% | 0% | 38% |
 | Plain RAG, always answers | test | 100% | 0% | 37% |
 | This system | dev | 100% | 100% | 0% |
-| This system | test | 75% | 86% | 10% |
+| This system | test | 83% | 86% | 9% |
 
 Retrieval on answerable questions: the right file is ranked first for 88% and in the top 3 for 100%.
 
 Test questions the system got wrong:
 
 - missed (answerable but refused): What tools and software do we use in the course?
-- missed (answerable but refused): Can I use ChatGPT to write code for my assignment?
 - missed (answerable but refused): How long until I get feedback on my assignments?
 - leaked (not answerable but answered): What is the deadline for the Flask lab assignments?
 
