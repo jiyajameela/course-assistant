@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 data/
 .pytest_cache/
+.DS_Store
+.env
+.idea/
