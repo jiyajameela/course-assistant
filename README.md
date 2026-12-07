@@ -10,10 +10,12 @@ Prototype for the Metropolia AI student assistant assignment. The two courses in
 
 
 ## The problem
+Students ask the same practical questions again and again, about deadlines, late policy, grading, and tools, and the answers are often scattered across course pages or buried in email threads. So they ask the teacher, but the reply can leave them more confused, and many are shy and do not want to ask at all, so they simply stay confused. A general chatbot sounds confident even when the course never said it, which makes this worse rather than better. I found no Metropolia assistant for enrolled students' course-level questions. The published AI tools (blog post) cover outside learners (OpintoHain), foresight, grant writing, curriculum, and Moodle assignment generation, but nothing that answers an enrolled student from their own course materials.
 
-Students ask the same practical questions again and again (deadlines, late policy, grading, tools), and a general chatbot that answers them tends to sound sure even when the course never said it. Two things I found while researching:
+## The solution
+Course Assistant answers students only from their own course materials, cites the passage it used, and refuses when the materials do not cover the question. Students get a clear answer without waiting for a teacher or feeling shy about asking, and because every answer is grounded in the course files, it cannot sound confident about something the course never said.
 
-- Metropolia's published AI tools ([blog post](https://blogit.metropolia.fi/tekoalya-tutkimassa/?p=249)) include a chatbot for outside learners (OpintoHain), a foresight tool, a grant-writing assistant, a curriculum tool and a Moodle assignment generator. I found no assistant for enrolled students' course-level questions.
+The refusal is the key design choice. Uncovered questions are logged anonymously with personal data removed, and a teacher view groups similar refusals and points at the closest file, so teachers see exactly what is missing and can add it. The same mechanism that protects students from wrong answers gives teachers a concrete list of gaps to fill.
 
 ## Run it
 
