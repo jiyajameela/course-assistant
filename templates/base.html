@@ -9,7 +9,7 @@
 <body data-course="{{ course.id if course else '' }}">
   <header class="top">
     <a class="brand" href="{{ url_for('index') }}">Course Assistant</a>
-    <span class="proto">Prototype · synthetic demo courses · not an official Metropolia tool</span>
+    <span class="proto">Prototype only · synthetic demo courses </span>
     {% if course %}
     <nav>
       <a href="{{ url_for('index', course=course.id) }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Student view</a>

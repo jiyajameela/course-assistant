@@ -4,6 +4,11 @@ A small Flask app that answers students' questions **only from their course's ow
 
 Prototype for the Metropolia AI student assistant assignment. The two courses in `courses/` are synthetic; they are not real Metropolia courses.
 
+| Student view | Teacher view |
+|---|---|
+| ![Student view](docs/screenshot-student.png) | ![Teacher view](docs/screenshot-teacher.png) |
+
+
 ## The problem
 
 Students ask the same practical questions again and again (deadlines, late policy, grading, tools), and a general chatbot that answers them tends to sound sure even when the course never said it. Two things I found while researching:
